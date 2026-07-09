@@ -1,91 +1,91 @@
 <p align="center">
-  <img src="./docs/supergoal-icon.png" width="96" alt="SuperGoal icon">
+  <img src="./docs/supergoal-icon.png" width="96" alt="SuperGoal 图标">
 </p>
 
 <div align="center">
 
 # SuperGoal
 
-### Acceptance-first orchestration for Codex goal mode
+### 给 Codex goal mode 用的验收优先编排器
 
-**Coding agents need a definition of done.**
+**Coding agent 需要先知道什么叫完成。**
 
-[中文 README](./README.zh-CN.md) · [Demo](#demo) · [Why](#why) · [Core Loop](#core-loop) · [Download](#download) · [Skills](#install-the-skills)
+[English README](./README.en.md) · [演示](#演示) · [为什么需要](#为什么需要) · [核心流程](#核心流程) · [下载](#下载) · [安装-skills](#安装-skills)
 
 </div>
 
 ---
 
-> What if every messy coding request became a bounded goal contract before Codex started editing files?
+> 如果每个混乱的开发需求，都能在 Codex 动手前先变成一个有边界、可验收的目标合同呢？
 
-SuperGoal is a Codex goal-mode workflow kit: a macOS menu-bar app plus two local Codex skills.
+SuperGoal 是一套给 Codex goal mode 用的工作流工具：一个 macOS 菜单栏 App，加两个本地 Codex Skill。
 
-Coding agents do not only fail because they write bad code. They fail because nobody defined what "done" means before the work started.
+AI coding agent 失败，不只是因为代码写得差。很多时候，是因为没人先定义什么叫做完成。
 
-It is not a prompt lengthener. It turns rough, emotional, example-heavy, or ambiguous requests into acceptance-first goal contracts: objective, scope, non-goals, stop conditions, child subagent goals, SuperDev architecture gate, and final verification.
+它不是把 prompt 写长。它会把粗糙、情绪化、例子很多、边界不清的需求，整理成验收优先的 goal contract：目标、范围、非目标、停止条件、subagent 子目标、SuperDev 架构门禁和最终验证方式。
 
-The result is not just a prettier prompt. The result is a coding agent that knows:
+最后得到的不是一段更漂亮的 prompt，而是一个更知道怎么工作的 coding agent：
 
-- what outcome it must prove,
-- what work is out of scope,
-- when to dispatch subagents,
-- when to stop,
-- and what evidence is required before saying "done".
-
----
-
-## Demo
-
-![SuperGoal promo preview](./docs/supergoal-promo.gif)
-
-[Watch the full MP4 demo](https://github.com/fightheyyy/SuperGoal/releases/download/v0.1.2/SuperGoal-promo.mp4)
+- 知道必须证明什么结果；
+- 知道哪些东西不在范围内；
+- 知道什么时候应该派 subagent；
+- 知道什么时候应该停止；
+- 知道说“完成”之前需要留下什么证据。
 
 ---
 
-## Why
+## 演示
 
-Goal mode is powerful, but broad repository work fails when the agent treats the user's raw request as the plan. SuperGoal makes the parent Codex agent become the dispatcher and acceptor before it becomes the implementer.
+![SuperGoal 宣传预览](./docs/supergoal-promo.gif)
 
-| Failure mode | SuperGoal answer |
+[查看高清 MP4 演示](https://github.com/fightheyyy/SuperGoal/releases/download/v0.1.2/SuperGoal-promo.mp4)
+
+---
+
+## 为什么需要
+
+Goal mode 很强，但长任务经常失败在一开始：agent 把用户随口说的一段需求当成执行计划，直接开始改文件。SuperGoal 让主 Codex agent 先成为 dispatcher 和 acceptor，再成为 implementer。
+
+| 失败模式 | SuperGoal 的做法 |
 |---|---|
-| The request is vague, emotional, or full of examples | Convert it into observable acceptance and stop metrics |
-| The agent starts implementing before scope is bounded | Require a parent Goal Contract before production edits |
-| Long work becomes one giant agent thread | Dispatch bounded child Goal Contracts to subagents |
-| Subagents return opinions without lifecycle proof | Require child goal create/complete/blocked evidence |
-| "Done" means the agent changed files | Require final parent verification before closeout |
-| Architecture drifts during implementation | Pair with SuperDev's `SPEC.md` / `PLAN.md` gate |
+| 需求很散、很情绪化、例子很多 | 先转成可观察的验收标准和停止条件 |
+| agent 没定范围就开始实现 | 生产代码前必须先有 parent Goal Contract |
+| 长任务变成一个巨大单线程 | 把独立工作拆成 bounded child Goal Contracts 派给 subagent |
+| subagent 只返回结论，没有生命周期证据 | 要求 child goal 创建、完成或阻塞证据 |
+| “完成”只是改了文件 | 由 parent agent 亲自做最终验证 |
+| 实现过程中架构漂移 | 配合 SuperDev 的 `SPEC.md` / `PLAN.md` 架构门禁 |
 
 ---
 
-## Core Loop
+## 核心流程
 
 ```text
-rough request
-  -> acceptance / stop metrics
+粗需求
+  -> 验收标准 / 停止条件
   -> parent Goal Contract
-  -> subagent opportunity scan
+  -> subagent 机会扫描
   -> bounded child Goal Contracts
-  -> SuperDev architecture gate
-  -> implementation / integration
-  -> final verification
-  -> complete or blocked
+  -> SuperDev 架构门禁
+  -> 实现 / 集成
+  -> 最终验证
+  -> complete 或 blocked
 ```
 
-SuperGoal is built around three ideas:
+SuperGoal 围绕三件事设计：
 
-1. **Acceptance first**: start from what must be true when the work stops, not from a list of implementation guesses.
-2. **Parent-agent ownership**: the main Codex agent owns scope, dispatch, merge decisions, final verification, and completion.
-3. **Bounded child goals**: subagents receive explicit child contracts with allowed scope, forbidden work, stop metrics, expected output, and lifecycle requirements.
+1. **验收优先**：先定义停止时必须为真的结果，而不是先猜实现步骤。
+2. **父 agent 负责制**：主 Codex agent 负责范围、派工、合并决策、最终验证和是否完成。
+3. **有边界的子目标**：subagent 收到的是明确 child contract，包括允许范围、禁止事项、停止指标、输出格式和生命周期要求。
 
 ---
 
-## What Is Included
+## 包含什么
 
-- `plugin/supergoal.app-src`: a macOS menu-bar app that rewrites selected text in Codex into a structured goal prompt.
-- `skills/supergoal`: a Codex skill for shaping broad requests into bounded parent / child goal contracts.
-- `skills/superdev`: a Codex skill for spec / plan-guided repository implementation.
+- `plugin/supergoal.app-src`：macOS 菜单栏 App，可以把 Codex 输入框中选中的粗需求直接替换成结构化 goal prompt。
+- `skills/supergoal`：把自然语言需求整理成有边界的 parent / child goal contracts。
+- `skills/superdev`：让长期仓库开发遵守 SPEC / PLAN 架构门禁。
 
-SuperGoal is the goal compiler and orchestrator. SuperDev is the architecture gate. They are designed to be used together:
+SuperGoal 是目标编译器和编排器，SuperDev 是架构门禁。它们适合一起使用：
 
 ```text
 Use $supergoal and $superdev.
@@ -95,60 +95,60 @@ Use $supergoal and $superdev.
 
 ## macOS App
 
-The app sits in the menu bar as a small monochrome keyboard icon.
+App 会出现在 macOS 右上角菜单栏，是一个很小的黑白键盘图标。
 
-In Codex:
+在 Codex 里使用：
 
-1. Type a rough request in the input box.
-2. Select the text.
-3. Press the SuperGoal shortcut.
-4. Wait for the small keyboard animation.
-5. The selected text is replaced with a clearer goal-mode prompt.
-6. Send it to Codex.
+1. 在输入框写一段粗需求。
+2. 选中这段文字。
+3. 按 SuperGoal 快捷键。
+4. 等待小键盘动效。
+5. 选中文字会被替换成更清晰的 goal-mode prompt。
+6. 直接发送给 Codex。
 
-Features:
+功能：
 
-- In-place replacement inside the Codex input box.
-- Default shortcut: `Control + Option + Command + G`.
-- Custom shortcut from the menu bar settings.
-- API key, Base URL, and model configuration.
-- Custom compiler prompt for personal development habits.
-- OpenAI-compatible gateways via configurable Base URL.
-- Built-in fallback prompt using `$supergoal` and `$superdev` when no custom prompt is set.
+- 直接替换 Codex 输入框里选中的文字。
+- 默认快捷键：`Control + Option + Command + G`。
+- 支持自定义快捷键。
+- 支持配置 API key、Base URL 和 model。
+- 支持自定义 prompt 优化提示词，适配不同开发习惯。
+- 支持 OpenAI-compatible 网关。
+- 未填写自定义 prompt 时，默认使用内置 `$supergoal` 和 `$superdev` 逻辑。
 
 ---
 
-## Download
+## 下载
 
-Download the latest macOS package from:
+从最新 GitHub Release 下载 macOS 包：
 
 [GitHub Releases](https://github.com/fightheyyy/SuperGoal/releases/latest)
 
-Use the `.dmg` file, for example:
+下载 `.dmg` 文件，例如：
 
 ```text
 SuperGoal-v0.1.2.dmg
 ```
 
-Open the disk image, drag `supergoal.app` to `Applications`, then launch it.
+打开磁盘镜像，把 `supergoal.app` 拖到 `Applications`，然后启动。
 
-The app is ad-hoc signed but not notarized. macOS may ask you to confirm opening it in Privacy & Security.
+注意：当前 App 是 ad-hoc 签名，还没有做 Apple notarization。第一次打开时，macOS 可能要求你在“隐私与安全性”里手动确认。
 
 ---
 
-## Setup
+## 配置
 
-1. Open `supergoal.app`.
-2. Click the menu-bar keyboard icon.
-3. Open `Settings...`.
-4. Configure:
+1. 打开 `supergoal.app`。
+2. 点击右上角菜单栏里的键盘图标。
+3. 打开 `Settings...`。
+4. 配置：
    - API key
    - Base URL
    - model
-   - shortcut
-5. Optional: open `Custom Compiler Prompt...` and write your own prompt optimizer instruction.
+   - 快捷键
+5. 如需个性化，打开 `Custom Compiler Prompt...`，写入你自己的 prompt 优化提示词。
 
-Base URL examples:
+Base URL 示例：
 
 ```text
 https://api.openai.com
@@ -159,28 +159,28 @@ https://your-gateway.example.com/v1/chat/completions
 https://your-gateway.example.com/v1/responses
 ```
 
-If the Base URL is a root or `/v1` URL, SuperGoal tries OpenAI-compatible chat completions first, then falls back to responses.
+如果 Base URL 是根地址或 `/v1`，SuperGoal 会优先尝试 OpenAI-compatible chat completions，再回退到 responses。
 
 ---
 
-## Custom Compiler Prompt
+## 自定义 Prompt
 
-The built-in compiler prompt is designed for Codex goal mode and defaults to using:
+内置 prompt 是给 Codex goal mode 设计的，默认会使用：
 
 ```text
 $supergoal
 $superdev
 ```
 
-If you leave the custom compiler prompt empty, SuperGoal uses that built-in behavior.
+如果 `Custom Compiler Prompt...` 留空，就使用内置逻辑。
 
-If you fill in a custom compiler prompt, SuperGoal uses your prompt instead. This is useful if you have your own development style, preferred constraints, testing habits, or prompt structure.
+如果你填写了自定义 prompt，SuperGoal 会优先使用你的配置。这个适合有自己开发习惯的人，比如更偏好某种验收标准、测试方式、代码风格或任务结构。
 
 ---
 
-## Install The Skills
+## 安装 Skills
 
-Clone this repository and copy the skills into your Codex skills directory:
+克隆仓库后，把两个 skill 复制到 Codex skills 目录：
 
 ```bash
 mkdir -p ~/.codex/skills
@@ -188,7 +188,7 @@ cp -R skills/supergoal ~/.codex/skills/
 cp -R skills/superdev ~/.codex/skills/
 ```
 
-Then you can mention them in Codex:
+之后就可以在 Codex 里这样引用：
 
 ```text
 Use $supergoal and $superdev.
@@ -196,35 +196,35 @@ Use $supergoal and $superdev.
 
 ---
 
-## Build From Source
+## 从源码构建
 
-Requirements:
+要求：
 
 - macOS
 - Xcode Command Line Tools
 - Swift compiler
 
-Build:
+构建：
 
 ```bash
 cd plugin/supergoal.app-src
 ./build.sh
 ```
 
-Install locally:
+本地安装：
 
 ```bash
 ./install.sh
 open /Applications/supergoal.app
 ```
 
-Build a release disk image:
+生成 release 用的磁盘镜像：
 
 ```bash
 ./package_dmg.sh
 ```
 
-The `.dmg` is written to:
+生成结果在：
 
 ```text
 plugin/supergoal.app-src/release/
@@ -232,13 +232,13 @@ plugin/supergoal.app-src/release/
 
 ---
 
-## Security Notes
+## 安全说明
 
-- No API key is bundled in this repository.
-- API keys are stored locally in the macOS keychain.
-- Base URL, model, shortcut, and custom prompt are stored locally.
-- Selected text is sent only to the Base URL you configure.
-- Do not commit real API keys or private project data.
+- 仓库里不包含任何 API key。
+- API key 存在本机 macOS keychain。
+- Base URL、model、快捷键和自定义 prompt 存在本机。
+- 选中的文本只会发送到你配置的 Base URL。
+- 不要把真实 API key 或私有项目内容提交到仓库。
 
 ---
 
